@@ -1,0 +1,14 @@
+REAL HUMAN REFERENCE AUDIO
+- real_jo.wav, real_dave.wav
+  Source: https://github.com/neuphonic/neutts (samples/)
+  NeuTTS README lists these as English reference recordings.
+
+AI-GENERATED AUDIO
+- ai_edge_tts_01.wav, ai_edge_tts_02.wav, ai_edge_tts_03.wav
+  Source: https://huggingface.co/datasets/mueller91/MLAAD-tiny
+  Subset: fake/en/Edge-TTS/
+  Dataset license: CC BY-NC 4.0. Review LICENSE and NOTICE_NO_COMMERCIAL_USE.txt
+  before redistribution or commercial use.
+
+These are starter/debug samples, not a statistically valid evaluation set.
+Keep source labels and provenance with every file.

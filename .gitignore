@@ -62,3 +62,9 @@ ml/deepfake_detection/indic/frozen/*.pth
 models/ecapa/label_encoder.txt
 models/ecapa/.cache/
 :memory:.ses
+
+audit-chain/
+configs/
+frontend/
+infrastructure/
+research/
