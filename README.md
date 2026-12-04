@@ -1,16 +1,13 @@
 # VoiceShield AI
 
-VoiceShield is an advanced real-time voice verification and deepfake detection system. It seamlessly integrates a robust Node.js media gateway, a high-performance FastAPI ML inference backend, and a modern Next.js frontend to monitor live telephony calls. By intercepting live calls and streaming audio chunks asynchronously, VoiceShield detects synthetic voices and spoofing attempts without interrupting the user.
+VoiceShield is an advanced real-time voice verification and deepfake detection system. It seamlessly integrates a robust Node.js media gateway, a high-performance FastAPI ML inference backend, and a modern Vite frontend to monitor live telephony calls. By intercepting live calls and streaming audio chunks asynchronously, VoiceShield detects synthetic voices and spoofing attempts without interrupting the user.
 
 ## Key Features
 
 - **Real-Time Chunking**: The media gateway intercepts raw PCM telephony streams from an Android device (via CallVault daemon) and forwards audio chunks (3 seconds) asynchronously to the ML pipeline.
-- **Audio Evidence Models**: Indic RawNet2, Dhwani ONNX and custom WavLM analyze synthetic-speech evidence; ECAPA compares speaker embeddings. ECAPA is not a deepfake detector.
-- **Live Dashboard**: Watch chunk processing, VAD, RMS Energy Waveforms, and Spectrograms in real-time on the Next.js/React frontend via WebSocket/SSE integration.
+- **Live Dashboard**: Watch chunk processing, VAD, RMS Energy Waveforms, and Spectrograms in real-time on the Vite/React frontend via WebSocket/SSE integration.
 - **PostgreSQL Persistence**: Comprehensive call records, raw chunks, and ML scores are securely saved for analysis.
-- **Blockchain Evidence Integrity**: Final WAV evidence stays playable off-chain while its SHA-256 fingerprint and canonical AI-result commitment are anchored to an append-only EVM contract. See [Blockchain Audit Trail](docs/BLOCKCHAIN_AUDIT_TRAIL.md) for local setup, verification, threat model, and SIH tampering demo.
 - **Android Integration**: Native integration with CallVault (privileged daemon on Android) to intercept audio streams directly at the OS level.
-- FreeSWITCH Integration**: Handles SIP signaling and streams raw PCM audio into the ML backend.
 
 ---
 
@@ -79,9 +76,6 @@ python -m ml.server.main
 ```
 > The active ML service is on port 8011. `backend/app` is an older API with separate scoring and demo placeholders; it is not the validated gateway path.
 
-## SIH validation and score interpretation
-
-Read [the model audit](docs/research/SIH_MODEL_AUDIT.md) for measured capabilities, weaknesses, model comparisons and sources, and [the demo runbook](docs/SIH_DEMO.md) for setup and validation commands. The current result is a 0–100 **synthetic-audio evidence index**, not a calibrated probability of fraud. Missing evidence yields an unknown result. Public deployment is not validated.
 
 ### 3. Frontend Dashboard (Next.js)
 
@@ -143,15 +137,6 @@ python tests/integration/test_android_simulator.py /path/to/audio/directory/
 python tests/integration/test_android_simulator.py
 ```
 *Note: Make sure your Media Gateway is running on port 8010 before executing the simulator.*
-
-### Testing with FreeSWITCH (External/Echo Mode)
-
-You can also test the media gateway and DSP visualizations using SIP.
-
-1. Ensure the Docker containers are running (`docker-compose -f docker-compose.yml up -d`).
-2. Open a SIP Client (like Linphone) on the same Wi-Fi network.
-3. Dial `sip:test_call@<YOUR_LAPTOP_IP>:5060`.
-4. Speak into your microphone and view live RMS/Spectrogram graphs on the dashboard.
 
 ---
 
